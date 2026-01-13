@@ -1,0 +1,11 @@
+services:
+  swagger-ui:
+    image: swaggerapi/swagger-ui
+    container_name: waldur-swagger-docs
+    ports:
+      - "4000:8080"
+    environment:
+      SWAGGER_JSON: /app/openapi.json
+    volumes:
+      - ./openapi.json:/app/openapi.json:ro
+
